@@ -7,6 +7,33 @@ update @ 2026/02/13
 
 2. init USB device , by using M032 EVB
 
+- USB VID / PID 
+```c
+/* Define the vendor id and product id */
+#define USBD_VID        0x0416
+#define USBD_PID        0x5020
+```
+
+- USB Vendor String and USB Product String
+```c
+/*!<USB Vendor String Descriptor */
+uint8_t gu8VendorStringDesc[] =
+{
+    16,
+    DESC_STRING,
+    'N', 0, 'u', 0, 'v', 0, 'o', 0, 't', 0, 'o', 0, 'n', 0
+};
+
+/*!<USB Product String Descriptor */
+uint8_t gu8ProductStringDesc[] =
+{
+    26,             /* bLength          */
+    DESC_STRING,    /* bDescriptorType  */
+    'H', 0, 'I', 0, 'D', 0, ' ', 0, 'T', 0, 'r', 0, 'a', 0, 'n', 0, 's', 0, 'f', 0, 'e', 0, 'r', 0
+};
+```
+
+
 3. under \SampleCode\Template\HidTestTool\HidTestTool.exe , is HID tool for test USB HID communication
 
 ![image](https://github.com/released/M031BSP_USB_HID_TestTool/blob/main/main_window.jpg) 
@@ -61,10 +88,9 @@ void EP3_Handler(void)  /* Interrupt OUT handler */
 #endif
 }
 
-
 ```
 
-5. by using tool , 
+5. by using tool (HidTestTool\HidTestTool.exe)
 
 - below is send command once example : 
 
